@@ -1,0 +1,33 @@
+<div class="annonces-toolbar">
+  <!-- Annoncé aux lecteurs d'écran à chaque changement de filtre -->
+  <p class="annonces-count" role="status">{{ summary() }}</p>
+
+  @if (filtersActive() && annonces().length > 0) {
+    <button class="annonces-clear" type="button" (click)="resetRequested.emit()">
+      Effacer les filtres
+    </button>
+  }
+</div>
+
+@if (annonces().length > 0) {
+  <ul class="annonces-grid">
+    @for (annonce of annonces(); track annonce.id) {
+      <li>
+        <app-annonce-card [annonce]="annonce" />
+      </li>
+    }
+  </ul>
+} @else {
+  <div class="annonces-empty">
+    <span class="annonces-empty-icon" aria-hidden="true">
+      <svg class="icon" viewBox="0 0 24 24">
+        <path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35" />
+      </svg>
+    </span>
+    <h3>Aucune annonce trouvée</h3>
+    <p>Essayez un autre animal, une autre catégorie ou cherchez dans toute la Tunisie.</p>
+    <button class="btn btn-green" type="button" (click)="resetRequested.emit()">
+      Réinitialiser la recherche
+    </button>
+  </div>
+}

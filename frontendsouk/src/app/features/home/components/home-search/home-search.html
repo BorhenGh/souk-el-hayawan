@@ -1,45 +1,66 @@
 <!-- RECHERCHE RAPIDE -->
 <div class="hero-search">
   <div class="search-heading">
-    <span>Recherche rapide</span>
+    <span id="search-title">Recherche rapide</span>
     <p>Trouvez un animal près de chez vous</p>
   </div>
 
-  <div class="search-fields">
+  <form
+    class="search-fields"
+    role="search"
+    aria-labelledby="search-title"
+    (submit)="onSubmit($event)"
+  >
     <!-- Nom de l'animal -->
     <div class="search-field">
       <label for="animal-search">Quel animal ?</label>
       <input
+        #animalInput
         id="animal-search"
         type="search"
         placeholder="Ex : Mouton, chat, cheval..."
-        disabled
+        autocomplete="off"
+        [value]="animal()"
+        (input)="animal.set(animalInput.value)"
       />
     </div>
 
     <!-- Catégorie -->
     <div class="search-field">
       <label for="animal-category">Catégorie</label>
-      <select id="animal-category" disabled>
-        <option value="">Toutes les catégories</option>
-        <option value="pets">Animaux de compagnie</option>
-        <option value="livestock">Animaux d'élevage</option>
-        <option value="poultry">Volailles</option>
+      <select
+        #categorieSelect
+        id="animal-category"
+        (change)="onCategorieChange(categorieSelect.value)"
+      >
+        <option value="" [selected]="categorie() === ''">Toutes les catégories</option>
+        @for (option of categories; track option.value) {
+          <option [value]="option.value" [selected]="categorie() === option.value">
+            {{ option.label }}
+          </option>
+        }
       </select>
     </div>
 
     <!-- Localisation -->
     <div class="search-field">
       <label for="animal-location">Gouvernorat</label>
-      <select id="animal-location" disabled>
-        <option value="">Toute la Tunisie</option>
+      <select
+        #gouvernoratSelect
+        id="animal-location"
+        (change)="onGouvernoratChange(gouvernoratSelect.value)"
+      >
+        <option value="" [selected]="gouvernorat() === ''">Toute la Tunisie</option>
+        @for (nom of gouvernorats; track nom) {
+          <option [value]="nom" [selected]="gouvernorat() === nom">{{ nom }}</option>
+        }
       </select>
     </div>
 
-    <!-- Action -->
-    <button class="search-button" type="button" disabled>
+    <!-- Action : les résultats se filtrent pendant la saisie, le bouton fait défiler jusqu'aux annonces -->
+    <button class="search-button" type="submit">
       Rechercher
       <span aria-hidden="true">→</span>
     </button>
-  </div>
+  </form>
 </div>

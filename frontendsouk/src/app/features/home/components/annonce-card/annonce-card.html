@@ -1,0 +1,48 @@
+@let item = annonce();
+
+<article class="annonce-card">
+  <div class="annonce-media">
+    <img
+      [src]="item.photo.url"
+      [alt]="item.photo.alt"
+      [style.object-position]="item.photo.position"
+      loading="lazy"
+      decoding="async"
+      referrerpolicy="no-referrer"
+    />
+    <span class="annonce-badge" [class]="typeClass()">{{ item.type }}</span>
+  </div>
+
+  <!-- Crédit de la photo (licences Creative Commons) -->
+  <p class="annonce-credit">
+    Photo&nbsp;:
+    <a [href]="item.photo.page" target="_blank" rel="noopener">{{ item.photo.author }}</a>
+    ·
+    <a [href]="item.photo.licenseUrl" target="_blank" rel="noopener">{{ item.photo.license }}</a>
+  </p>
+
+  <div class="annonce-body">
+    <h3 class="annonce-title">{{ item.titre }}</h3>
+    <p class="annonce-animal">{{ item.animal }} · {{ item.age }}</p>
+    <p class="annonce-lieu">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0zM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"
+        />
+      </svg>
+      {{ item.ville }}, {{ item.gouvernorat }}
+    </p>
+    <p class="annonce-description">{{ item.description }}</p>
+
+    <footer class="annonce-footer">
+      @let affiche = prix();
+      <p class="annonce-prix" [class.annonce-prix--discret]="affiche.discret">
+        @if (affiche.prefixe) {
+          <small>{{ affiche.prefixe }}</small>
+        }
+        {{ affiche.valeur }}
+      </p>
+      <time class="annonce-date" [attr.datetime]="item.publieLe">{{ datePublication() }}</time>
+    </footer>
+  </div>
+</article>

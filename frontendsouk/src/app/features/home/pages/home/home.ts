@@ -1,5 +1,21 @@
-import { Component } from '@angular/core';
+import {
+  Component,
+  DOCUMENT,
+  ElementRef,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { HomeAnnonces } from '../../components/home-annonces/home-annonces';
 import { HomeSearch } from '../../components/home-search/home-search';
+import {
+  CategorieFiltre,
+  GouvernoratFiltre,
+  filterAnnonces,
+  hasActiveFilters,
+} from '../../data/annonce-filtres';
+import { ANNONCES } from '../../data/annonces';
 
 interface Category {
   title: string;
@@ -16,15 +32,40 @@ interface Step {
 
 @Component({
   selector: 'app-home',
-  imports: [HomeSearch],
+  imports: [HomeSearch, HomeAnnonces],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
 export class Home {
+  private readonly document = inject(DOCUMENT);
+  private readonly listingsSection = viewChild.required<ElementRef<HTMLElement>>('listingsSection');
+  private readonly listingsTitle = viewChild.required<ElementRef<HTMLElement>>('listingsTitle');
+
+  // Annonces les plus récentes d'abord (dates au format AAAA-MM-JJ)
+  private readonly annonces = [...ANNONCES].sort((a, b) => b.publieLe.localeCompare(a.publieLe));
+  protected readonly totalAnnonces = this.annonces.length;
+
+  // Filtres de la recherche rapide, liés en double sens avec <app-home-search>
+  protected readonly animal = signal('');
+  protected readonly categorie = signal<CategorieFiltre>('');
+  protected readonly gouvernorat = signal<GouvernoratFiltre>('');
+
+  private readonly filtres = computed(() => ({
+    animal: this.animal(),
+    categorie: this.categorie(),
+    gouvernorat: this.gouvernorat(),
+  }));
+
+  protected readonly filteredAnnonces = computed(() =>
+    filterAnnonces(this.annonces, this.filtres()),
+  );
+  protected readonly filtersActive = computed(() => hasActiveFilters(this.filtres()));
+
   protected readonly categories: Category[] = [
     {
       title: 'Vente',
-      description: 'Achetez ou vendez chiens, chats, oiseaux, chevaux ou bétail en toute simplicité.',
+      description:
+        'Achetez ou vendez chiens, chats, oiseaux, chevaux ou bétail en toute simplicité.',
       tone: 'green',
       icon: 'M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82zM7 7h.01',
     },
@@ -62,4 +103,22 @@ export class Home {
       description: 'Discutez avec les personnes intéressées et suivez nos conseils de sécurité.',
     },
   ];
+
+  protected resetFilters(): void {
+    this.animal.set('');
+    this.categorie.set('');
+    this.gouvernorat.set('');
+  }
+
+  // « Voir les annonces » et « Rechercher » : défilement jusqu'à la section des annonces,
+  // puis focus sur son titre pour les personnes qui naviguent au clavier
+  protected scrollToListings(): void {
+    const reduceMotion =
+      this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches ?? false;
+
+    this.listingsSection().nativeElement.scrollIntoView({
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    });
+    this.listingsTitle().nativeElement.focus({ preventScroll: true });
+  }
 }

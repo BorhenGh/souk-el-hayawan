@@ -15,14 +15,21 @@
       </p>
 
       <div class="hero-actions">
-        <button class="btn btn-green" type="button" disabled>
+        <button class="btn btn-green" type="button" (click)="scrollToListings()">
           Voir les annonces
           <span aria-hidden="true">→</span>
         </button>
-        <button class="btn btn-outline" type="button" disabled>Publier une annonce</button>
+        <button class="btn btn-outline" type="button" title="Bientôt disponible" disabled>
+          Publier une annonce
+        </button>
       </div>
 
-      <app-home-search />
+      <app-home-search
+        [(animal)]="animal"
+        [(categorie)]="categorie"
+        [(gouvernorat)]="gouvernorat"
+        (searchSubmitted)="scrollToListings()"
+      />
 
       <ul class="hero-stats">
         <li><strong>4</strong> univers</li>
@@ -33,7 +40,7 @@
 
     <div class="hero-visual">
       <img
-        src="/images/home-hero.webp"
+        src="images/home-hero.webp"
         alt="Animaux de compagnie et d'élevage"
         fetchpriority="high"
       />
@@ -61,8 +68,31 @@
   </div>
 </section>
 
+<!-- ANNONCES RÉCENTES -->
+<section
+  #listingsSection
+  id="annonces"
+  class="section section--alt listings"
+  aria-labelledby="annonces-title"
+>
+  <div class="container">
+    <header class="section-head">
+      <span class="section-eyebrow">Partout en Tunisie</span>
+      <h2 #listingsTitle id="annonces-title" tabindex="-1">Annonces récentes</h2>
+      <p>Ventes, adoptions, dons, animaux perdus ou trouvés : les dernières annonces publiées.</p>
+    </header>
+
+    <app-home-annonces
+      [annonces]="filteredAnnonces()"
+      [total]="totalAnnonces"
+      [filtersActive]="filtersActive()"
+      (resetRequested)="resetFilters()"
+    />
+  </div>
+</section>
+
 <!-- UNIVERS -->
-<section class="section section--alt">
+<section class="section">
   <div class="container">
     <header class="section-head">
       <span class="section-eyebrow">Nos univers</span>
@@ -86,7 +116,7 @@
 </section>
 
 <!-- COMMENT ÇA MARCHE -->
-<section class="section">
+<section class="section section--alt">
   <div class="container">
     <header class="section-head">
       <span class="section-eyebrow">Simple et rapide</span>

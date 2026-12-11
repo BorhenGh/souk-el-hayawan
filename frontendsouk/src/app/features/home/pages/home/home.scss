@@ -466,3 +466,13 @@ h1 {
     }
   }
 }
+
+/* ANNONCES RÉCENTES */
+.listings {
+  // Le header est collant (72px) : le titre ne doit pas passer dessous
+  scroll-margin-top: 72px;
+
+  .section-head h2:focus {
+    outline: none;
+  }
+}

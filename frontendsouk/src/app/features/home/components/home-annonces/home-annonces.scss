@@ -1,0 +1,102 @@
+:host {
+  display: block;
+}
+
+/* COMPTEUR + EFFACER */
+.annonces-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.annonces-count {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--app-text-muted);
+}
+
+.annonces-clear {
+  padding: 8px 14px;
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  background: var(--app-surface);
+  color: var(--app-primary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--app-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--app-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* GRILLE */
+.annonces-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* AUCUN RÉSULTAT */
+.annonces-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 48px 28px;
+  border: 1px dashed var(--app-border);
+  border-radius: 26px;
+  background: var(--app-surface);
+  text-align: center;
+
+  h3 {
+    margin: 20px 0 8px;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--app-text);
+  }
+
+  p {
+    margin: 0 0 24px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--app-text-muted);
+  }
+}
+
+.annonces-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 19px;
+  background: #e6efd8;
+  color: var(--green-600);
+
+  svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  .annonces-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
